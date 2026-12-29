@@ -1,0 +1,72 @@
+<Window x:Class="AiInput.Windows.ModelEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="模型配置" Width="644" Height="746" MinWidth="510" MinHeight="415"
+        WindowStartupLocation="CenterOwner" Style="{DynamicResource Modal}">
+  <Window.Resources><ResourceDictionary Source="Controls.xaml"/></Window.Resources>
+  <Grid Background="#F4F7F7">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="#142E35" Padding="24,17">
+      <StackPanel>
+        <TextBlock x:Name="DialogHeading" Foreground="White" FontSize="19" FontWeight="SemiBold"/>
+        <TextBlock x:Name="DialogSubtitle" Foreground="#BFD8D8" FontSize="12" Margin="0,5,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <ScrollViewer x:Name="EditorScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="20,16,20,2">
+        <Border Style="{StaticResource Panel}">
+          <StackPanel>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Style="{StaticResource Label}" Text="配置名称"/>
+                <TextBox x:Name="ProfileName" MaxLength="120" AutomationProperties.Name="配置名称"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock x:Name="ServiceLabel" Style="{StaticResource Label}" Text="服务类型"/>
+                <ComboBox x:Name="Provider" SelectionChanged="Provider_Changed" AutomationProperties.Name="服务类型"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel x:Name="Connection"/>
+            <StackPanel x:Name="Credentials">
+              <DockPanel Margin="0,14,0,6">
+                <TextBlock x:Name="KeyState" DockPanel.Dock="Right" FontSize="12" Foreground="#087A67" VerticalAlignment="Center"/>
+                <TextBlock Text="API 密钥" FontWeight="SemiBold"/>
+              </DockPanel>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="148"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <ComboBox x:Name="KeyMode" SelectionChanged="KeyMode_Changed" AutomationProperties.Name="凭据来源"/>
+                <PasswordBox x:Name="KeyValue" Grid.Column="2" MaxLength="4096" AutomationProperties.Name="输入新密钥"/>
+                <TextBox x:Name="EnvironmentName" Grid.Column="2" MaxLength="160" AutomationProperties.Name="环境变量名"/>
+                <TextBlock x:Name="KeyMessage" Grid.Column="2" Foreground="#5C7277" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+              </Grid>
+              <TextBlock x:Name="KeyHint" Style="{StaticResource Hint}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border x:Name="ParameterPanel" Style="{StaticResource Panel}">
+          <StackPanel>
+            <TextBlock x:Name="ParametersTitle" Style="{StaticResource Heading}" Text="识别参数"/>
+            <StackPanel x:Name="Parameters"/>
+            <Expander x:Name="Advanced" Header="高级参数" Margin="0,15,0,2">
+              <StackPanel x:Name="Extra"/>
+            </Expander>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" BorderBrush="#DFE8E8" BorderThickness="0,1,0,0" Padding="20,13">
+      <StackPanel>
+        <TextBlock x:Name="Problem" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#AF322C" Margin="0,0,0,10"/>
+        <DockPanel>
+          <Button DockPanel.Dock="Right" x:Name="Accept" Style="{StaticResource Primary}" Content="应用到设置" Click="Accept_Click"/>
+          <Button DockPanel.Dock="Right" IsCancel="True" Content="取消" Margin="0,0,8,0"/>
+          <StackPanel Orientation="Horizontal" x:Name="Actions">
+            <Button x:Name="Duplicate" Content="复制为新模型" Click="Duplicate_Click" Style="{StaticResource Quiet}"/>
+            <Button x:Name="Remove" Content="删除" Click="Remove_Click" Style="{StaticResource Danger}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

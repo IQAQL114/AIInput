@@ -1,0 +1,54 @@
+<Window x:Class="AiInput.Windows.WordEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner" Width="526" Height="518" MinWidth="400" MinHeight="340"
+        Style="{DynamicResource Modal}">
+  <Window.Resources><ResourceDictionary Source="Controls.xaml"/></Window.Resources>
+  <Grid Background="#F4F7F7">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="#142E35" Padding="24,17">
+      <StackPanel>
+        <TextBlock x:Name="Heading" Foreground="White" FontSize="19" FontWeight="SemiBold"/>
+        <TextBlock x:Name="Help" Foreground="#BFD8D8" FontSize="12" Margin="0,5,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <Border Style="{StaticResource Panel}" Margin="18,15">
+        <StackPanel>
+          <DockPanel>
+            <StackPanel x:Name="WeightGroup" DockPanel.Dock="Right" Width="106" Margin="12,0,0,0">
+              <TextBlock Text="权重 · 1 至 100" Style="{StaticResource Label}"/>
+              <TextBox x:Name="WeightBox" Text="8" AutomationProperties.Name="热词权重"/>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock x:Name="TermLabel" Style="{StaticResource Label}" Text="热词"/>
+              <TextBox x:Name="TermBox" AutomationProperties.Name="词条"/>
+            </StackPanel>
+          </DockPanel>
+          <TextBlock x:Name="SecondLabel" Style="{StaticResource Caption}" Text="别名 · 可选，用逗号分隔"/>
+          <TextBox x:Name="SecondBox" AutomationProperties.Name="别名或替换内容"/>
+          <StackPanel x:Name="NoteGroup">
+            <TextBlock Text="备注 · 仅供自己查看" Style="{StaticResource Caption}"/>
+            <TextBox x:Name="NoteBox" MaxLength="200" AutomationProperties.Name="备注"/>
+          </StackPanel>
+          <StackPanel x:Name="RuleGroup">
+            <TextBlock Text="描述" Style="{StaticResource Caption}"/>
+            <TextBox x:Name="DescriptionBox" MaxLength="100" AutomationProperties.Name="规则描述"/>
+            <DockPanel Margin="0,12,0,0">
+              <CheckBox x:Name="EnabledBox" IsChecked="True" DockPanel.Dock="Right" AutomationProperties.Name="启用规则"/>
+              <TextBlock VerticalAlignment="Center" Text="启用此规则"/>
+            </DockPanel>
+          </StackPanel>
+          <TextBlock x:Name="HintText" Style="{StaticResource Hint}" Margin="0,14,0,0"/>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="18,12">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" x:Name="Accept" Content="保存词条" Click="Accept_Click" Style="{StaticResource Primary}" IsDefault="True"/>
+        <Button DockPanel.Dock="Right" Content="取消" IsCancel="True" Margin="12,0,8,0"/>
+        <TextBlock x:Name="Problem" Foreground="#A83232" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

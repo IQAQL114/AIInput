@@ -1,0 +1,293 @@
+<Window x:Class="AiInput.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AI 语音输入" Width="902" Height="790" MinWidth="690" MinHeight="465"
+        ShowActivated="False" WindowStartupLocation="CenterScreen" Background="#F4F7F7" Foreground="#172D34"
+        FontFamily="Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display" SnapsToDevicePixels="True">
+  <Window.Resources><ResourceDictionary Source="Controls.xaml"/></Window.Resources>
+  <Grid Background="#F4F7F7">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="#142E35" Padding="26,19,26,20">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,17">
+          <Border DockPanel.Dock="Left" Background="#21494D" CornerRadius="10" Width="42" Height="42" Margin="0,0,14,0">
+            <Path Data="M 1,8 L 1,14 M 6,4 L 6,18 M 11,1 L 11,21 M 16,6 L 16,16 M 21,9 L 21,13"
+                  Stroke="#73E4C1" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Border>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+            <Ellipse x:Name="ActivityDot" Width="8" Height="8" Fill="#6AE0BA" Margin="0,1,8,0"/>
+            <TextBlock x:Name="ActivityText" Text="就绪" Foreground="#C1EDE3" FontSize="13"/>
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Text="语音输入" Foreground="White" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock x:Name="ActiveModelText" Margin="0,2,0,0" Foreground="#BCD0D4" FontSize="12" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+        </DockPanel>
+        <UniformGrid Columns="4">
+          <Button x:Name="RawButton" Click="RawButton_Click" Background="#117D6B" BorderBrush="#20A387" Foreground="White" Padding="7,10" Margin="0,0,5,0">
+            <StackPanel Orientation="Horizontal"><TextBlock x:Name="RawLabel" Text="原文输入" VerticalAlignment="Center" FontWeight="SemiBold"/>
+              <Border Background="#22000000" CornerRadius="4" Margin="8,0,0,0" Padding="6,3"><TextBlock x:Name="RawKey" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center" Foreground="#DEF5F2"/></Border>
+            </StackPanel>
+          </Button>
+          <Button x:Name="PolishedButton" Click="PolishedButton_Click" Background="#214149" BorderBrush="#36565B" Foreground="White" Padding="7,10" Margin="5,0,5,0">
+            <StackPanel Orientation="Horizontal"><TextBlock x:Name="PolishedLabel" Text="润色输入" VerticalAlignment="Center" FontWeight="SemiBold"/>
+              <Border Background="#22000000" CornerRadius="4" Margin="8,0,0,0" Padding="6,3"><TextBlock x:Name="PolishedKey" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center" Foreground="#DEF5F2"/></Border>
+            </StackPanel>
+          </Button>
+          <Button x:Name="GistButton" Click="GistButton_Click" Background="#214149" BorderBrush="#36565B" Foreground="White" Padding="7,10" Margin="5,0,5,0">
+            <StackPanel Orientation="Horizontal"><TextBlock x:Name="GistLabel" Text="省流表达" VerticalAlignment="Center" FontWeight="SemiBold"/>
+              <Border Background="#22000000" CornerRadius="4" Margin="8,0,0,0" Padding="6,3"><TextBlock x:Name="GistKey" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center" Foreground="#DEF5F2"/></Border>
+            </StackPanel>
+          </Button>
+          <Button x:Name="ExplainButton" Click="ExplainButton_Click" Background="#214149" BorderBrush="#36565B" Foreground="White" Padding="7,10" Margin="5,0,0,0">
+            <StackPanel Orientation="Horizontal"><TextBlock x:Name="ExplainLabel" Text="解释剪贴板" VerticalAlignment="Center" FontWeight="SemiBold"/>
+              <Border Background="#22000000" CornerRadius="4" Margin="8,0,0,0" Padding="6,3"><TextBlock x:Name="ExplainKey" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center" Foreground="#DEF5F2"/></Border>
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+      </StackPanel>
+    </Border>
+    <TabControl x:Name="SettingsTabs" Grid.Row="1" Margin="25,5,21,0" BorderThickness="0" Background="Transparent" Padding="0,12,0,0">
+      <TabItem Header="识别与输入">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="1,1,6,0">
+            <Border Style="{StaticResource Panel}">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="识别模型" Style="{StaticResource Label}"/>
+                    <ComboBox x:Name="SpeechProfileComboBox" SelectionChanged="SpeechProfileComboBox_SelectionChanged" AutomationProperties.Name="识别模型" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="麦克风" Style="{StaticResource Label}"/>
+                    <ComboBox x:Name="MicrophoneComboBox" SelectionChanged="MicrophoneComboBox_SelectionChanged" AutomationProperties.Name="麦克风" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
+                  </StackPanel>
+                </Grid>
+                <DockPanel Margin="0,10,0,1">
+                  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button x:Name="EditSpeech" Content="编辑模型" Style="{StaticResource Quiet}" Click="Model_Click" Tag="Speech"/>
+                    <Button x:Name="AddSpeech" Content="＋ 新建" Margin="8,0,0,0" Click="Model_Click" Tag="SpeechNew" Padding="11,7"/>
+                  </StackPanel>
+                  <WrapPanel VerticalAlignment="Center">
+                  <Border Background="#E1F4EE" Padding="9,4" CornerRadius="5" Margin="0,0,7,2"><TextBlock x:Name="StreamBadge" Foreground="#076552" FontSize="12"/></Border>
+                  <Border Background="#EBF0F4" Padding="9,4" CornerRadius="5" Margin="0,0,7,2"><TextBlock x:Name="PolishBadge" Foreground="#3C5664" FontSize="12"/></Border>
+                  <Border Background="#EBF0F4" Padding="9,4" CornerRadius="5" Margin="0,0,0,2"><TextBlock x:Name="HotwordBadge" Foreground="#3C5664" FontSize="12"/></Border>
+                  </WrapPanel>
+                </DockPanel>
+                <TextBlock x:Name="SpeechHint" Style="{StaticResource Hint}"/>
+                <DockPanel x:Name="BuiltInRow" LastChildFill="True" Margin="0,10,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="BuiltInPolish" Click="Option_Click" AutomationProperties.Name="模型内置润色" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="模型内置润色" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="由 Message 模型在定稿时去除口头停顿和重复，不额外调用大模型。"/></StackPanel>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Panel}">
+              <StackPanel>
+                <TextBlock Text="输出方式" Style="{StaticResource Heading}"/>
+                <DockPanel LastChildFill="True" Margin="0,10,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="AutoPaste" Click="Option_Click" AutomationProperties.Name="自动粘贴" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="自动粘贴" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="粘贴到结束录音时的窗口。窗口切换或从本面板结束时，只复制文字。"/></StackPanel>
+                </DockPanel>
+                <DockPanel LastChildFill="True" Margin="0,10,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="AutoPolish" Click="Option_Click" AutomationProperties.Name="长语音自动润色" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="长语音自动润色" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="原文输入达到任一条件后，额外调用「润色与省流」里的润色模型。手动润色始终可用。"/></StackPanel>
+                </DockPanel>
+                <WrapPanel Margin="0,10,0,0" IsEnabled="{Binding IsChecked, ElementName=AutoPolish}">
+                  <TextBox x:Name="SecondsBox" Width="65" Height="31" TextChanged="Setting_Changed" AutomationProperties.Name="润色时长阈值"/>
+                  <TextBlock Text="秒   或" VerticalAlignment="Center" Margin="8,0,14,0"/>
+                  <TextBox x:Name="CharactersBox" Width="65" Height="31" TextChanged="Setting_Changed" AutomationProperties.Name="润色字数阈值"/>
+                  <TextBlock Text="字" VerticalAlignment="Center" Margin="8,0,12,0"/>
+                  <TextBlock Text="设为 0 可停用该条件" VerticalAlignment="Center" Style="{StaticResource Hint}"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock x:Name="LimitText" Margin="4,0,0,12" Style="{StaticResource Hint}"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="润色与省流">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="1,1,6,0">
+            <Border Style="{StaticResource Panel}">
+              <StackPanel>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" x:Name="AddPolish" Content="＋ 新建" Margin="8,0,0,0" Click="Model_Click" Tag="PolishNew" Padding="11,7"/>
+                  <Button DockPanel.Dock="Right" x:Name="EditPolish" Content="编辑模型" Click="Model_Click" Tag="Polish" Style="{StaticResource Quiet}"/>
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="额外润色"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="手动润色和长语音自动润色使用此配置。"/>
+                  </StackPanel>
+                </DockPanel>
+                <ComboBox x:Name="PolishProfileComboBox" SelectionChanged="TextProfile_SelectionChanged" AutomationProperties.Name="额外润色模型" Margin="0,12,0,4"/>
+                <TextBlock x:Name="PolishSummary" Style="{StaticResource Hint}"/>
+                <Expander Header="编辑润色提示词" Margin="0,12,0,0">
+                  <TextBox x:Name="PolishPrompt" Height="124" Style="{StaticResource Memo}" Margin="0,10,0,0" TextChanged="PolishPrompt_Changed" AutomationProperties.Name="润色提示词"/>
+                </Expander>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Panel}">
+              <StackPanel>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" x:Name="AddGist" Content="＋ 新建" Margin="8,0,0,0" Click="Model_Click" Tag="GistNew" Padding="11,7"/>
+                  <Button DockPanel.Dock="Right" x:Name="EditGist" Content="编辑模型" Click="Model_Click" Tag="Gist" Style="{StaticResource Quiet}"/>
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="省流与剪贴板解释"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="指定提炼要点和解释剪贴板时使用的模型。"/>
+                  </StackPanel>
+                </DockPanel>
+                <ComboBox x:Name="GistProfileComboBox" SelectionChanged="TextProfile_SelectionChanged" AutomationProperties.Name="省流与剪贴板解释模型" Margin="0,12,0,4"/>
+                <TextBlock x:Name="GistSummary" Style="{StaticResource Hint}"/>
+                <Expander Header="省流和解释提示词" Margin="0,12,0,0">
+                  <StackPanel>
+                    <TextBlock Text="省流表达" Style="{StaticResource Caption}"/>
+                    <TextBox x:Name="GistPrompt" Style="{StaticResource Memo}" TextChanged="Setting_Changed" AutomationProperties.Name="省流提示词"/>
+                    <TextBlock Text="剪贴板解释" Style="{StaticResource Caption}"/>
+                    <TextBox x:Name="ExplainPrompt" Style="{StaticResource Memo}" TextChanged="Setting_Changed" AutomationProperties.Name="剪贴板解释提示词"/>
+                  </StackPanel>
+                </Expander>
+              </StackPanel>
+            </Border>
+            <TextBlock Style="{StaticResource Hint}" Margin="4,0,4,14" Text="两个用途选择同一模型时，共用连接和参数。各自的提示词独立保存。"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="个人词表">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="1,1,6,0">
+            <Border Style="{StaticResource Panel}" Padding="18,13" Margin="0,0,0,10">
+              <StackPanel>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" x:Name="NewEntry" Click="NewEntry_Click" Style="{StaticResource Primary}" Content="＋ 添加热词" Margin="8,0,0,0"/>
+                  <Button DockPanel.Dock="Right" x:Name="ReloadHotwordsButton" Click="ReloadHotwordsButton_Click" Content="重新加载" ToolTip="从本机重新读取个人热词"/>
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="个人词表"/>
+                    <TextBlock x:Name="HotwordInfoText" Style="{StaticResource Hint}"/>
+                  </StackPanel>
+                </DockPanel>
+                <DockPanel Margin="0,12,0,8">
+                  <TextBox DockPanel.Dock="Right" x:Name="WordSearch" Width="166" Height="34" ToolTip="按词条、别名或备注搜索" AutomationProperties.Name="搜索词条" TextChanged="Search_Changed"/>
+                  <TextBlock Text="搜索" VerticalAlignment="Center" DockPanel.Dock="Right" Margin="8,0"/>
+                  <StackPanel Orientation="Horizontal">
+                    <Button x:Name="TermsMode" Content="识别热词" Tag="Terms" Click="WordMode_Click" Padding="12,7"/>
+                    <Button x:Name="CorrectionsMode" Content="固定纠错" Tag="Replace" Click="WordMode_Click" Padding="12,7" Margin="6,0"/>
+                    <Button x:Name="ContextMode" Content="上下文" Tag="Rules" Click="WordMode_Click" Padding="12,7"/>
+                  </StackPanel>
+                </DockPanel>
+                <TextBlock x:Name="EntryHelp" Style="{StaticResource Hint}" Margin="0,0,0,10"/>
+                <Border BorderBrush="#DDE7E8" BorderThickness="1" CornerRadius="8">
+                  <StackPanel>
+                    <Border Background="#F1F6F5" CornerRadius="8,8,0,0" Padding="12,7,28,7">
+                      <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="78"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+                        <TextBlock x:Name="EntryTitle" Foreground="#526C70"/>
+                        <TextBlock x:Name="EntryDetail" Grid.Column="1" Foreground="#526C70"/>
+                        <TextBlock x:Name="EntryValue" Grid.Column="2" Foreground="#526C70"/>
+                        <TextBlock Text="状态" Grid.Column="3" Foreground="#526C70"/>
+                      </Grid>
+                    </Border>
+                    <Grid>
+                      <ListBox x:Name="WordsList" Height="155" ScrollViewer.VerticalScrollBarVisibility="Visible" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource TableRow}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                               SelectionChanged="WordSelection_Changed" MouseDoubleClick="EditEntry_DoubleClick" AutomationProperties.Name="个人词条">
+                        <ListBox.ItemTemplate><DataTemplate>
+                          <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="78"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Detail}" ToolTip="{Binding Detail}" Foreground="#587078" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                            <TextBlock Grid.Column="2" Text="{Binding Value}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Grid.Column="3" Text="{Binding State}" Foreground="#087A67"/>
+                          </Grid>
+                        </DataTemplate></ListBox.ItemTemplate>
+                      </ListBox>
+                      <TextBlock x:Name="NoWords" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#587078" IsHitTestVisible="False"/>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                <DockPanel Margin="0,8,0,0">
+                  <Button x:Name="DeleteEntry" Content="删除" Click="DeleteEntry_Click" DockPanel.Dock="Right" Style="{StaticResource Danger}" Margin="8,0,0,0"/>
+                  <Button x:Name="EditEntry" Content="编辑" Click="EditEntry_Click" DockPanel.Dock="Right" Style="{StaticResource Quiet}"/>
+                  <TextBlock x:Name="WordCount" VerticalAlignment="Center" Style="{StaticResource Hint}"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Panel}" Padding="18,12" Margin="0,0,0,8">
+              <DockPanel>
+                <CheckBox DockPanel.Dock="Right" x:Name="AutoLearn" Click="Option_Click" AutomationProperties.Name="自动提炼热词" Margin="20,0,0,0"/>
+                <StackPanel>
+                  <TextBlock Text="自动提炼热词" FontWeight="SemiBold"/>
+                  <TextBlock Style="{StaticResource Hint}" Text="开启后，分批发送有变化的润色前后文本给省流模型。候选词连续命中 3 次生效。"/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="设置">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="1,1,6,0">
+            <Border Style="{StaticResource Panel}" Padding="18,12" Margin="0,0,0,10">
+              <StackPanel>
+                <DockPanel>
+                  <Button Content="打开个人目录" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Click="OpenPrivate_Click"/>
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="本机数据"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="设置、热词、录音和历史都保存在 private 文件夹。"/>
+                  </StackPanel>
+                </DockPanel>
+                <TextBlock Style="{StaticResource Hint}" Text="本机密钥由当前 Windows 账户保护。换电脑或账户后请重新录入。"/>
+                <DockPanel  LastChildFill="True" Margin="0,6,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="HistoryEnabled" Click="Option_Click" AutomationProperties.Name="保留转写历史" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="保留转写历史" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="关闭后停止写入和读取历史。已有记录可在个人目录中查看或清理。"/></StackPanel>
+                </DockPanel>
+                <DockPanel  LastChildFill="True" Margin="0,6,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="SaveRaw" IsEnabled="{Binding IsChecked, ElementName=HistoryEnabled}" Click="Option_Click" AutomationProperties.Name="同时记录原始识别文本" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="同时记录原始识别文本" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="仅在开启转写历史后生效。各润色模型能否使用近期历史，可在编辑模型时设置。"/></StackPanel>
+                </DockPanel>
+                <UniformGrid Columns="3" Margin="0,10,0,4">
+                  <StackPanel Margin="0,0,12,0"><TextBlock Text="历史条数" Style="{StaticResource Label}"/><TextBox x:Name="HistoryCount" IsEnabled="{Binding IsChecked, ElementName=HistoryEnabled}" TextChanged="Setting_Changed" AutomationProperties.Name="历史条数"/></StackPanel>
+                  <StackPanel Margin="0,0,12,0"><TextBlock Text="录音保留数" Style="{StaticResource Label}"/><TextBox x:Name="RecordingCount" TextChanged="Setting_Changed" AutomationProperties.Name="录音保留数"/></StackPanel>
+                  <StackPanel Margin="0,0,12,0"><TextBlock Text="录音上限（秒）" Style="{StaticResource Label}"/><TextBox x:Name="MaxRecording" TextChanged="Setting_Changed" AutomationProperties.Name="录音上限（秒）"/></StackPanel>
+                </UniformGrid>
+                <TextBlock Text="录音保留数设为 0 时，本次录音处理后即删除。时长设为 0 表示不限时。" Style="{StaticResource Hint}"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Panel}" Padding="18,12" Margin="0,0,0,8">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="听写偏好"/>
+                <DockPanel  LastChildFill="True" Margin="0,6,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="KeepClipboard" Click="Option_Click" AutomationProperties.Name="粘贴后保留文本" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="粘贴后保留文本" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="关闭后，自动粘贴成功时尝试恢复之前的剪贴板文字。"/></StackPanel>
+                </DockPanel>
+                <DockPanel  LastChildFill="True" Margin="0,6,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="ArabicNumbers" Click="Option_Click" AutomationProperties.Name="转换中文数字" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="转换中文数字" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="在本机将识别结果里的中文数字转成阿拉伯数字。"/></StackPanel>
+                </DockPanel>
+                <DockPanel  LastChildFill="True" Margin="0,6,0,0">
+                  <CheckBox DockPanel.Dock="Right" x:Name="SegmentAudio" Click="Option_Click" AutomationProperties.Name="允许本地模型分段识别" Margin="20,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="允许本地模型分段识别" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Hint}" Text="同时需要在本地模型配置里启用分段识别。"/></StackPanel>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="运行日志">
+        <Grid Margin="1,1,6,12">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <TextBlock x:Name="ConfigText" Style="{StaticResource Hint}" Margin="0,0,0,10" TextWrapping="Wrap"/>
+          <TextBox x:Name="LogTextBox" Grid.Row="1" Height="Auto" Padding="12" VerticalContentAlignment="Top" IsReadOnly="True" IsUndoEnabled="False" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" Background="White" BorderBrush="#D6E3E3"/>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <Border Grid.Row="2" Background="White" BorderThickness="0,1,0,0" BorderBrush="#DDE7E8" Padding="26,12">
+      <DockPanel>
+        <Button x:Name="SaveSettingsButton" DockPanel.Dock="Right" Content="保存设置" Style="{StaticResource Primary}" MinWidth="106" Click="SaveSettingsButton_Click"/>
+        <Button x:Name="ReloadSettingsButton" DockPanel.Dock="Right" Margin="0,0,10,0" Content="重新加载设置" Click="ReloadSettings_Click"/>
+        <TextBlock x:Name="DirtyText" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#96601D" Margin="14,0" FontSize="12"/>
+        <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#486169" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

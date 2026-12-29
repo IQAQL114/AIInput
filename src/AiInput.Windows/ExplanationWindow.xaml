@@ -1,0 +1,33 @@
+<Window x:Class="AiInput.Windows.ExplanationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="剪贴板解释"
+        Width="720"
+        Height="520"
+        MinWidth="520"
+        MinHeight="360"
+        Background="#0F172A"
+        Foreground="#F8FAFC"
+        Topmost="True">
+  <Grid Margin="18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="剪贴板解释"
+               FontSize="22"
+               FontWeight="SemiBold"
+               Margin="0,0,0,12" />
+    <TextBox x:Name="ExplanationTextBox"
+             Grid.Row="1"
+             IsReadOnly="True"
+             TextWrapping="Wrap"
+             AcceptsReturn="True"
+             VerticalScrollBarVisibility="Auto"
+             Background="#020617"
+             Foreground="#E5E7EB"
+             BorderBrush="#334155"
+             Padding="14"
+             FontSize="15" />
+  </Grid>
+</Window>
